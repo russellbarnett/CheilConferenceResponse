@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheil × BrandStudios.AI | Testing Framework Response</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0A0A0A;
+            --secondary-dark: #1A1A1A;
+            --accent: #FF4B4B;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0A0;
+            --border: #2A2A2A;
+            --gradient-start: #FF4B4B;
+            --gradient-end: #FF8B8B;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 0 80px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 80px;
+        }
+
+        .brand-lockup {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 48px;
+            line-height: 1.5;
+        }
+
+        .answer-block {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--secondary-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .answer-block .yes {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 28px;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 100px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 48px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            font-size: 72px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .section-title-group h2 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .content-card {
+            background: var(--secondary-dark);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .card-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .card-content {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .card-content p {
+            margin-bottom: 12px;
+        }
+
+        .card-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Expectation List */
+        .expectation-list {
+            background: var(--secondary-dark);
+            border-left: 3px solid var(--accent);
+            padding: 24px 32px;
+            margin-bottom: 32px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .expectation-list h3 {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .expectation-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .expectation-list li {
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .expectation-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .expectation-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Response Badge */
+        .response-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        /* Critical Section */
+        .critical-section {
+            background: var(--secondary-dark);
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 48px;
+            margin: 80px 0;
+        }
+
+        .critical-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--accent);
+        }
+
+        .critical-section p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .critical-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Summary Section */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .summary-card {
+            background: var(--secondary-dark);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+        }
+
+        .summary-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .summary-card .yes-badge {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .summary-card p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            border-top: 1px solid var(--border);
+            margin-top: 100px;
+        }
+
+        .footer p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 24px;
+            }
+
+            .hero {
+                padding: 80px 0 60px;
+            }
+
+            .brand-lockup {
+                font-size: 32px;
+            }
+
+            .hero-title {
+                font-size: 40px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .section-number {
+                font-size: 48px;
+            }
+
+            .section-title-group h2 {
+                font-size: 32px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .critical-section {
+                padding: 32px 24px;
+            }
+
+            .critical-section h2 {
+                font-size: 28px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="brand-lockup">Cheil × BrandStudios.AI</div>
+            <h1 class="hero-title">Testing Framework Response</h1>
+            <p class="hero-subtitle">Can an agency use AI across Creative, Adaptation, and Production while still delivering brand-worthy work at speed?</p>
+            <div class="answer-block">
+                Our answer: <span class="yes">Yes</span>, with built-in governance and brand security.
+            </div>
+        </div>
+
+        <!-- Creative Section -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <div class="section-title-group">
+                    <h2>Creative</h2>
+                    <p class="section-subtitle">Pitch Development & Initial Work</p>
+                </div>
+            </div>
+
+            <div class="expectation-list">
+                <h3>Slide Expectation</h3>
+                <ul>
+                    <li>Use AI in pitch development</li>
+                    <li>Deliver initial work within 2 weeks before finalists refine the brief</li>
+                </ul>
+            </div>
+
+            <div class="response-badge">Yes.</div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-label">How We Operate</div>
+                    <div class="card-title">Collaborative Intelligence</div>
+                    <div class="card-content">
+                        <p>Cheil leads the ideas and narrative.</p>
+                        <p>BrandStudios.AI accelerates early exploration and keeps every direction within brand-worthy boundaries.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-label">Governance & Security</div>
+                    <div class="card-title">Protected Environment</div>
+                    <div class="card-content">
+                        <p>All pitch work is created inside a controlled environment with encryption, role-based access, and full audit logging.</p>
+                        <p>We do not rely on public or consumer AI tools.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Adaptation Section -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <div class="section-title-group">
+                    <h2>Adaptation</h2>
+                    <p class="section-subtitle">Rapid Concept Generation</p>
+                </div>
+            </div>
+
+            <div class="expectation-list">
+                <h3>Slide Expectation</h3>
+                <ul>
+                    <li>Start from a modified brief</li>
+                    <li>Produce 10 to 15 new concepts</li>
+                    <li>In 48 hours</li>
+                    <li>Select one direction to advance</li>
+                </ul>
+            </div>
+
+            <div class="response-badge">Yes.</div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-label">How We Operate</div>
+                    <div class="card-title">Speed Meets Judgment</div>
+                    <div class="card-content">
+                        <p>BrandStudios.AI generates multiple viable concepts quickly.</p>
+                        <p>Cheil applies judgment to select the strongest, clearest, and most brand-worthy direction.</p>
+                        <p>The system maintains tonal and visual coherence across all variations.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-label">Governance & Security</div>
+                    <div class="card-title">Quality Filtering</div>
+                    <div class="card-content">
+                        <p>Concepts that fall below brand-worthy thresholds are filtered before review.</p>
+                        <p>All work stays inside a secure, logged environment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Production Section -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <div class="section-title-group">
+                    <h2>Production</h2>
+                    <p class="section-subtitle">High-Volume Asset Delivery</p>
+                </div>
+            </div>
+
+            <div class="expectation-list">
+                <h3>Slide Expectation</h3>
+                <ul>
+                    <li>Deliver 100 to 200 low-complexity assets</li>
+                    <li>In 48 hours</li>
+                    <li>Examples: banners, emails, supporting materials</li>
+                </ul>
+            </div>
+
+            <div class="response-badge">Yes.</div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-label">How We Operate</div>
+                    <div class="card-title">Automated Precision</div>
+                    <div class="card-content">
+                        <p>Cheil runs the production workflow.</p>
+                        <p>BrandStudios.AI automates repetitive tasks and checks each asset against brand rules, making large-volume output predictable and consistent.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-label">Governance & Security</div>
+                    <div class="card-title">Continuous Validation</div>
+                    <div class="card-content">
+                        <p>Any asset that drifts from brand-worthy standards is flagged before creative review.</p>
+                        <p>All work is protected with encryption, controlled access, and stable templates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Critical Section -->
+        <div class="critical-section">
+            <h2>What the Conference Slide Doesn't Address</h2>
+            <p>Speed matters.</p>
+            <p>But speed without governance and brand security creates risk for global brands.</p>
+            <p><strong>Cheil + BrandStudios.AI deliver the speed the slide expects, paired with the guardrails that make it viable at scale.</strong></p>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <h2>Summary for Cheil</h2>
+                    <p class="section-subtitle">Comprehensive Capability Overview</p>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>Creative</h3>
+                    <span class="yes-badge">Yes.</span>
+                    <p>Pitch work delivered in two weeks, kept brand-worthy inside a secure environment.</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Adaptation</h3>
+                    <span class="yes-badge">Yes.</span>
+                    <p>Ten to fifteen new concepts in forty-eight hours, filtered for quality and coherence.</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Production</h3>
+                    <span class="yes-badge">Yes.</span>
+                    <p>One hundred to two hundred assets in forty-eight hours, kept consistent through automated brand checks.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 BrandStudios.AI • Confidential</p>
+        </div>
+    </div>
+</body>
+</html>
